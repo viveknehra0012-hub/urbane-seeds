@@ -6,6 +6,7 @@
     products: [],
     faqs: [],
     admin: null,
+    staticMode: false,
     activeSeason: 'All',
     activeExplorerKitSeason: 'Summer',
     searchQuery: '',
@@ -32,6 +33,13 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function assetUrl(url) {
+    const s = String(url || '').trim();
+    if (!s) return 'images/seeds/okra.jpg';
+    if (/^(https?:|data:|blob:)/i.test(s)) return s;
+    return s.replace(/^\/+/, '');
   }
 
   function showToast(msg) {
@@ -113,7 +121,7 @@
       return `
         <article class="kit-card">
           <div class="kit-media" data-open-product="${kit.id}">
-            <img src="${esc(kit.image_url)}" alt="${esc(kit.name)}" loading="lazy">
+            <img src="${esc(assetUrl(kit.image_url))}" alt="${esc(kit.name)}" loading="lazy">
             <span class="kit-count-badge">${contents.length || 'Curated'} Varieties · ${esc(kit.weight_label.split(' ')[0])} g</span>
             ${savings > 0 ? `<span class="kit-save-badge">Save ${currency(savings)}</span>` : ''}
           </div>
@@ -176,7 +184,7 @@
       const clickAttr = linked ? `data-open-product="${linked.id}"` : `data-open-product="${activeKit.id}"`;
       return `
         <button type="button" class="kit-variety-tile" ${clickAttr}>
-          <img src="${esc(item.image_url)}" alt="${esc(item.name)}" loading="lazy">
+          <img src="${esc(assetUrl(item.image_url))}" alt="${esc(item.name)}" loading="lazy">
           <div>
             <strong>${esc(item.name)}</strong>
             <small>Sow: ${esc(item.sowing_period)} · Depth: ${esc(item.sowing_depth)}</small>
@@ -227,7 +235,7 @@
     grid.innerHTML = filtered.map(p => `
       <article class="product-card">
         <div class="product-media" data-open-product="${p.id}">
-          <img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">
+          <img src="${esc(assetUrl(p.image_url))}" alt="${esc(p.name)}" loading="lazy">
           <span class="weight-chip">${esc(p.weight_label)}</span>
         </div>
         <div class="product-body">
@@ -311,7 +319,7 @@
             const linked = state.products.find(x => x.handle === item.handle);
             return `
               <div class="modal-kit-row">
-                <img src="${esc(item.image_url)}" alt="${esc(item.name)}">
+                <img src="${esc(assetUrl(item.image_url))}" alt="${esc(item.name)}">
                 <div>
                   <strong>${esc(item.name)} · <span style="color:var(--brand-blue);">${esc(item.weight_label)}</span></strong>
                   <small>Sow: ${esc(item.sowing_period)} (${esc(item.sowing_depth)}) · Harvest: ${esc(item.harvest_days)}</small>
@@ -339,7 +347,7 @@
     $('#productModalBody').innerHTML = `
       <div>
         <div class="modal-img-wrap">
-          <img src="${esc(p.image_url)}" alt="${esc(p.name)}">
+          <img src="${esc(assetUrl(p.image_url))}" alt="${esc(p.name)}">
         </div>
         ${highlights.length ? `
           <ul class="highlights-list">
@@ -588,6 +596,35 @@
           const payload = Object.fromEntries(fd.entries());
           payload.items = items.map(i => ({ product_id: i.id, quantity: i.quantity }));
 
+          if (state.staticMode) {
+            const ref = state.selectedPayment === 'UPI'
+              ? ($('#upiRefInput')?.value?.trim() || `UPI-${Date.now().toString().slice(-6)}`)
+              : (state.selectedPayment.startsWith('Razorpay') ? `DEMO_${Date.now().toString().slice(-6)}` : '');
+            state.lastOrder = {
+              order_number: `US-DEMO-${Date.now().toString().slice(-5)}`,
+              payment_method: `${state.selectedPayment} (Preview)`,
+              payment_status: state.selectedPayment === 'Cash on Delivery' ? 'Pending COD' : 'Preview Confirmed',
+              payment_reference: ref,
+              shipping_inr: shipping,
+              total_inr: total,
+              customer_name: payload.customer_name,
+              shipping_address: payload.shipping_address,
+              city: payload.city,
+              state: payload.state,
+              pincode: payload.pincode,
+              items: items.map(i => ({
+                product_name: i.name,
+                quantity: i.quantity,
+                line_total_inr: i.line_total
+              }))
+            };
+            state.cart = [];
+            saveCart();
+            openCartDrawer('receipt');
+            showToast(`Preview order ${state.lastOrder.order_number} created!`);
+            return;
+          }
+
           if (state.selectedPayment.startsWith('Razorpay')) {
             const rzp = await api('/api/payments/razorpay-order', {
               method: 'POST',
@@ -633,7 +670,7 @@
       <div>
         ${items.map(i => `
           <div class="cart-item">
-            <img src="${esc(i.image_url)}" alt="${esc(i.name)}">
+            <img src="${esc(assetUrl(i.image_url))}" alt="${esc(i.name)}">
             <div>
               <h4>${esc(i.name)}</h4>
               <small>${esc(i.season)} · ${esc(i.weight_label)} · ${currency(i.price_inr)} each</small>
@@ -681,6 +718,10 @@
   // --- ADMIN PORTAL ---
   async function openAdminPortal() {
     $('#adminModalBackdrop').classList.remove('hidden');
+    if (state.staticMode) {
+      renderAdminPortal();
+      return;
+    }
     try {
       const me = await api('/api/admin/me');
       state.admin = me.admin;
@@ -704,6 +745,18 @@
 
   function renderAdminPortal() {
     const box = $('#adminPortalContainer');
+    if (state.staticMode) {
+      box.innerHTML = `
+        <div style="max-width:480px;margin:1.5rem auto;text-align:center;">
+          <p class="eyebrow">Static Preview Mode</p>
+          <h2 style="margin-bottom:0.6rem;">Admin Portal Requires Backend</h2>
+          <p style="font-size:0.9rem;color:var(--ink-muted);margin-bottom:1rem;">
+            You are viewing a static preview of Urbane Seeds. To edit products, upload seed images, manage orders, or update payment settings, run <code>ruby server.rb</code> locally.
+          </p>
+        </div>
+      `;
+      return;
+    }
     if (!state.admin) {
       box.innerHTML = `
         <div style="max-width:420px;margin:1.5rem auto;">
@@ -960,7 +1013,7 @@
             <tbody>
               ${state.adminProducts.map(p => `
                 <tr>
-                  <td><img class="admin-thumb" src="${esc(p.image_url)}" alt=""></td>
+                  <td><img class="admin-thumb" src="${esc(assetUrl(p.image_url))}" alt=""></td>
                   <td>
                     <strong style="color:var(--green-deep);">${esc(p.name)}</strong>
                     <div style="font-size:0.75rem;color:var(--ink-muted);">${esc(p.sowing_period)}</div>
@@ -1244,11 +1297,28 @@
     };
   }
 
+  async function loadBootstrapData() {
+    const isStaticHost = window.location.hostname.endsWith('github.io') || window.location.protocol === 'file:';
+    if (!isStaticHost) {
+      try {
+        const data = await api('/api/bootstrap');
+        state.staticMode = false;
+        return data;
+      } catch {
+        // Fall back to bundled static snapshot when backend is not running.
+      }
+    }
+    const res = await fetch('data/bootstrap.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error(`Request failed (${res.status})`);
+    state.staticMode = true;
+    return res.json();
+  }
+
   async function init() {
     bindEvents();
     updateCartBadge();
     try {
-      const data = await api('/api/bootstrap');
+      const data = await loadBootstrapData();
       state.settings = data.settings || {};
       state.products = data.products || [];
       state.faqs = data.faqs || [];
