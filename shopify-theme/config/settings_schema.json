@@ -1,0 +1,62 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Urbane Seeds Minimalist",
+    "theme_version": "1.0.0",
+    "theme_author": "Urbane Krishi Private Limited",
+    "theme_documentation_url": "https://urbaneseeds.in",
+    "theme_support_url": "https://urbaneseeds.in"
+  },
+  {
+    "name": "Colors (Beige & Green)",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Warm Linen Background",
+        "default": "#F6F3EC"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Secondary Sand Surface",
+        "default": "#EFEAE0"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Botanical Forest Green",
+        "default": "#1F3D2B"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Sage Accent Green",
+        "default": "#6D856F"
+      }
+    ]
+  },
+  {
+    "name": "Storefront Content",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement Bar Text",
+        "default": "Free shipping above ₹499 · Direct access to agricultural experts · Urbane Seeds – A Greener Way to Grow!"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Agricultural Expert Email",
+        "default": "experts@urbaneseeds.in"
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Agricultural Expert Phone",
+        "default": "+91 98110 42026"
+      }
+    ]
+  }
+]

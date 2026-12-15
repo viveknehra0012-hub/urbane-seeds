@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "faqs": { "type": "faq-dropdowns", "settings": {} }
+  },
+  "order": ["faqs"]
+}

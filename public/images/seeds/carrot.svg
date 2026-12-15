@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Carrot">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#EAE3D4"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCC8AA"/>
+      <stop offset="100%" stop-color="#CEB795"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#linen)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#1F3D2B" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="300" cy="275" r="165" fill="#EDE7DA" stroke="#1F3D2B" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Minimalist kraft seed pouch silhouette -->
+  <g transform="translate(365, 195) rotate(6)">
+    <rect x="0" y="0" width="135" height="175" rx="6" fill="url(#kraft)" stroke="#9C8463" stroke-width="1.5"/>
+    <line x1="0" y1="22" x2="135" y2="22" stroke="#9C8463" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="20" y="54" width="95" height="66" rx="2" fill="#F6F2E9" stroke="#1F3D2B" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="67.5" cy="80" r="10" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
+    <path d="M67.5 90 V106 M67.5 96 C60 92 56 87 58 82 M67.5 98 C75 94 79 89 77 84" fill="none" stroke="#1F3D2B" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- Botanical crop artwork -->
+  <g transform="translate(130, 100)">
+  <path d="M118 132 C95 75 65 52 80 28 M124 132 C122 68 118 22 132 16 M130 132 C158 75 186 48 176 24" fill="none" stroke="#3F6B4C" stroke-width="3" stroke-linecap="round"/>
+  <path d="M72 48 L96 42 M115 38 L142 36 M162 46 L186 42" stroke="#5D8766" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M95 134 Q124 126 152 134 L131 352 Q124 365 117 352 Z" fill="#D97441" stroke="#1F3D2B" stroke-width="2.5"/>
+  <path d="M105 180 H126 M124 230 H141 M112 280 H128" stroke="#8C3D18" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="205" cy="330" rx="5" ry="7" fill="#A68B67"/>
+  <ellipse cx="220" cy="342" rx="5" ry="7" fill="#A68B67" transform="rotate(35 220 342)"/>
+</g>
+
+  <!-- Subtle botanical plate caption -->
+  <text x="300" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1F3D2B" letter-spacing="1.5">CARROT</text>
+  <text x="300" y="538" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#5D6B60" letter-spacing="2.5">GAJAR · BOTANICAL PLATE</text>
+</svg>

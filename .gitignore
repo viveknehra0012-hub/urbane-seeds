@@ -1,0 +1,13 @@
+# SQLite database & session secret
+db/urbane_seeds.sqlite3
+db/.session_secret
+
+# User-uploaded seed images
+public/uploads/*
+!public/uploads/.keep
+
+# Generated Shopify zip artifact (rebuild via zip command)
+shopify-import/urbane-seeds-shopify-theme.zip
+
+# macOS
+.DS_Store

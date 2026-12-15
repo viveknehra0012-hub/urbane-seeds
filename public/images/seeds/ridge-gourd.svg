@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Ridge Gourd">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#EAE3D4"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCC8AA"/>
+      <stop offset="100%" stop-color="#CEB795"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#linen)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#1F3D2B" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="300" cy="275" r="165" fill="#EDE7DA" stroke="#1F3D2B" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Minimalist kraft seed pouch silhouette -->
+  <g transform="translate(365, 195) rotate(6)">
+    <rect x="0" y="0" width="135" height="175" rx="6" fill="url(#kraft)" stroke="#9C8463" stroke-width="1.5"/>
+    <line x1="0" y1="22" x2="135" y2="22" stroke="#9C8463" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="20" y="54" width="95" height="66" rx="2" fill="#F6F2E9" stroke="#1F3D2B" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="67.5" cy="80" r="10" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
+    <path d="M67.5 90 V106 M67.5 96 C60 92 56 87 58 82 M67.5 98 C75 94 79 89 77 84" fill="none" stroke="#1F3D2B" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- Botanical crop artwork -->
+  <g transform="translate(115, 130)">
+  <path d="M90 30 C75 110 80 220 115 290 C128 310 148 304 152 282 C164 210 156 105 130 30 Z" fill="#467353" stroke="#1F3D2B" stroke-width="2.5"/>
+  <path d="M104 42 C96 125 100 220 124 285 M118 36 C115 120 118 220 135 288 M130 45 C135 125 138 215 145 278" fill="none" stroke="#1F3D2B" stroke-width="1.5" opacity="0.65"/>
+  <path d="M110 30 C110 10 132 0 148 10" fill="none" stroke="#1F3D2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M95 55 C55 30 30 60 55 88 C70 102 92 85 95 55 Z" fill="#6F9475" stroke="#1F3D2B" stroke-width="2"/>
+  <ellipse cx="215" cy="305" rx="8" ry="12" fill="#2A342C"/>
+  <ellipse cx="238" cy="316" rx="8" ry="12" fill="#2A342C" transform="rotate(24 238 316)"/>
+  <ellipse cx="195" cy="322" rx="7" ry="11" fill="#2A342C" transform="rotate(-18 195 322)"/>
+</g>
+
+  <!-- Subtle botanical plate caption -->
+  <text x="300" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1F3D2B" letter-spacing="1.5">RIDGE GOURD</text>
+  <text x="300" y="538" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#5D6B60" letter-spacing="2.5">TORI · BOTANICAL PLATE</text>
+</svg>

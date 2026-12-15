@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Coriander">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#EAE3D4"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCC8AA"/>
+      <stop offset="100%" stop-color="#CEB795"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#linen)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#1F3D2B" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="300" cy="275" r="165" fill="#EDE7DA" stroke="#1F3D2B" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Minimalist kraft seed pouch silhouette -->
+  <g transform="translate(365, 195) rotate(6)">
+    <rect x="0" y="0" width="135" height="175" rx="6" fill="url(#kraft)" stroke="#9C8463" stroke-width="1.5"/>
+    <line x1="0" y1="22" x2="135" y2="22" stroke="#9C8463" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="20" y="54" width="95" height="66" rx="2" fill="#F6F2E9" stroke="#1F3D2B" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="67.5" cy="80" r="10" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
+    <path d="M67.5 90 V106 M67.5 96 C60 92 56 87 58 82 M67.5 98 C75 94 79 89 77 84" fill="none" stroke="#1F3D2B" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- Botanical crop artwork -->
+  <g transform="translate(120, 120)">
+  <path d="M135 300 C135 230 120 170 95 105 M135 300 C140 220 158 160 185 95 M135 300 C136 210 136 140 138 75" fill="none" stroke="#1F3D2B" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M95 105 C72 95 65 70 86 60 C98 72 108 82 95 105 Z" fill="#5D8766" stroke="#1F3D2B" stroke-width="2"/>
+  <path d="M138 75 C118 55 128 30 144 35 C158 45 154 65 138 75 Z" fill="#467353" stroke="#1F3D2B" stroke-width="2"/>
+  <path d="M185 95 C208 85 215 62 195 54 C180 65 174 82 185 95 Z" fill="#6F9475" stroke="#1F3D2B" stroke-width="2"/>
+  <path d="M115 175 C85 168 80 142 102 140 C118 145 122 162 115 175 Z" fill="#6F9475" stroke="#1F3D2B" stroke-width="2"/>
+  <path d="M155 170 C188 162 195 138 172 135 C156 140 150 158 155 170 Z" fill="#467353" stroke="#1F3D2B" stroke-width="2"/>
+  <circle cx="215" cy="292" r="9" fill="#C9A875" stroke="#7A5D36" stroke-width="1.5"/>
+  <circle cx="238" cy="302" r="9" fill="#C9A875" stroke="#7A5D36" stroke-width="1.5"/>
+  <circle cx="196" cy="308" r="8.5" fill="#C9A875" stroke="#7A5D36" stroke-width="1.5"/>
+</g>
+
+  <!-- Subtle botanical plate caption -->
+  <text x="300" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1F3D2B" letter-spacing="1.5">CORIANDER</text>
+  <text x="300" y="538" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#5D6B60" letter-spacing="2.5">DHANIA · BOTANICAL PLATE</text>
+</svg>

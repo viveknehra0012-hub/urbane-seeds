@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "hero-urbane", "settings": {} },
+    "seasons": { "type": "featured-seasons", "settings": {} },
+    "about": { "type": "about-urbane", "settings": {} },
+    "faqs": { "type": "faq-dropdowns", "settings": {} },
+    "resources": { "type": "agricultural-resources", "settings": {} }
+  },
+  "order": ["hero", "seasons", "about", "faqs", "resources"]
+}

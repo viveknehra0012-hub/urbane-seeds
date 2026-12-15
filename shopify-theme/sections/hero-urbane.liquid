@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container grid-2" style="align-items:center;">
+    <div>
+      <p class="eyebrow">Urbane Krishi Private Limited · 30+ Years Heritage</p>
+      <h1 style="font-size:clamp(2.2rem,4vw,3.4rem);margin-bottom:1rem;">{{ section.settings.heading }}</h1>
+      <p style="color:var(--ink-muted);margin-bottom:1.25rem;">{{ section.settings.subtext }}</p>
+      <p style="font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--green-botanical);margin-bottom:1.5rem;">{{ section.settings.tagline }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-primary">Shop Seed Kits</a>
+    </div>
+    <div>
+      {% if section.settings.hero_image != blank %}
+        <img src="{{ section.settings.hero_image | image_url: width: 1200 }}" alt="Urbane Seeds Kitchen Garden" style="border-radius:12px;width:100%;">
+      {% else %}
+        <div class="card" style="padding:4rem;text-align:center;">Upload hero garden image in Theme Customizer</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Urbane Seeds",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Don’t just buy vegetables – grow them yourself!"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Urbane Seeds, an initiative by Urbane Krishi Private Limited, is dedicated to bringing the joy of kitchen gardening to every Indian household. Explore our Summer, Rainy Season and Winter Seed Kits."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Urbane Seeds – A Greener Way to Grow!"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero Image"
+    }
+  ],
+  "presets": [
+    { "name": "Hero Urbane Seeds" }
+  ]
+}
+{% endschema %}

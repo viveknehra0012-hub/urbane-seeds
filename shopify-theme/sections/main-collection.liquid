@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ collection.title }}</h1>
+    <div class="grid-4" style="margin-top:2rem;">
+      {% for product in collection.products %}
+        <div class="card">
+          <a href="{{ product.url }}" style="text-decoration:none;color:inherit;">
+            {% if product.featured_image %}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title | escape }}" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;margin-bottom:0.85rem;">
+            {% endif %}
+            <h3 style="font-size:1.2rem;">{{ product.title }}</h3>
+            <p style="color:var(--green-deep);font-weight:600;">{{ product.price | money }}</p>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Collection Grid", "settings": [] }
+{% endschema %}

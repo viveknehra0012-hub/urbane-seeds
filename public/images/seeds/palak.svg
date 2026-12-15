@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Palak (Spinach)">
+  <defs>
+    <linearGradient id="linen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#EAE3D4"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCC8AA"/>
+      <stop offset="100%" stop-color="#CEB795"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#linen)"/>
+  <rect x="28" y="28" width="544" height="544" fill="none" stroke="#1F3D2B" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="300" cy="275" r="165" fill="#EDE7DA" stroke="#1F3D2B" stroke-opacity="0.1" stroke-width="1"/>
+  <!-- Minimalist kraft seed pouch silhouette -->
+  <g transform="translate(365, 195) rotate(6)">
+    <rect x="0" y="0" width="135" height="175" rx="6" fill="url(#kraft)" stroke="#9C8463" stroke-width="1.5"/>
+    <line x1="0" y1="22" x2="135" y2="22" stroke="#9C8463" stroke-width="1" stroke-dasharray="4 3"/>
+    <rect x="20" y="54" width="95" height="66" rx="2" fill="#F6F2E9" stroke="#1F3D2B" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="67.5" cy="80" r="10" fill="none" stroke="#1F3D2B" stroke-width="1.5"/>
+    <path d="M67.5 90 V106 M67.5 96 C60 92 56 87 58 82 M67.5 98 C75 94 79 89 77 84" fill="none" stroke="#1F3D2B" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- Botanical crop artwork -->
+  <g transform="translate(120, 120)">
+  <path d="M130 300 L130 220" stroke="#1F3D2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M130 230 C75 210 62 130 112 75 C135 52 152 60 170 88 C205 142 185 215 130 230 Z" fill="#467353" stroke="#1F3D2B" stroke-width="2.5"/>
+  <path d="M130 228 L130 92 M130 175 L100 145 M130 155 L162 128 M130 130 L108 106" fill="none" stroke="#D9E6D6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M98 250 C60 235 45 182 72 148" fill="none" stroke="#1F3D2B" stroke-width="2" opacity="0.6"/>
+  <circle cx="220" cy="295" r="7" fill="#BFA882" stroke="#736044" stroke-width="1.5"/>
+  <circle cx="240" cy="304" r="7" fill="#BFA882" stroke="#736044" stroke-width="1.5"/>
+</g>
+
+  <!-- Subtle botanical plate caption -->
+  <text x="300" y="512" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1F3D2B" letter-spacing="1.5">PALAK (SPINACH)</text>
+  <text x="300" y="538" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#5D6B60" letter-spacing="2.5">PALAK · BOTANICAL PLATE</text>
+</svg>

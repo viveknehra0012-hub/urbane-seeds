@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{{ routes.root_url }}" class="brand-name" style="display:inline-flex;align-items:center;gap:0.7rem;">
+      <img src="{{ 'urbane-logo.png' | asset_url }}" alt="{{ shop.name | default: 'Urbane Seeds' }}" style="height:48px;width:auto;">
+    </a>
+    <nav class="main-nav">
+      <a href="{{ routes.all_products_collection_url }}">Shop Seeds</a>
+      <a href="#about">About Us</a>
+      <a href="#faqs">FAQs</a>
+      <a href="#resources">Resources</a>
+    </nav>
+    <a href="{{ routes.cart_url }}" class="btn-primary">Bag ({{ cart.item_count }})</a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

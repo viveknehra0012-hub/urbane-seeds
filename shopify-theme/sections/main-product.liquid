@@ -1,0 +1,23 @@
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      {% if product.featured_image %}
+        <img src="{{ product.featured_image | image_url: width: 1000 }}" alt="{{ product.title | escape }}" style="width:100%;border-radius:12px;">
+      {% endif %}
+    </div>
+    <div>
+      <p class="eyebrow">{{ product.type }}</p>
+      <h1 style="margin-bottom:0.6rem;">{{ product.title }}</h1>
+      <p style="font-size:1.3rem;font-weight:700;color:var(--green-deep);">{{ product.selected_or_first_available_variant.price | money }}</p>
+      <div style="color:var(--ink-muted);margin:1rem 0 1.5rem;">{{ product.description }}</div>
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn-primary">Add to Bag</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Product Details", "settings": [] }
+{% endschema %}
